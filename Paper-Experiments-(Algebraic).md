@@ -10,7 +10,7 @@
   - [CMake](https://cmake.org/) Version 3.24 or later
   - [CLI11](https://github.com/CLIUtils/CLI11) (included in this repository)
   - [Gurobi Optimizer](https://www.gurobi.com/):
-- In the `Files` section below, click on `alenex-25` -> `OSF Storage (United States)`.
+- In the `Files` section on [OSF](https://osf.io/4c92e/), click on `alenex-25` -> `OSF Storage (United States)`.
 - Click on `Download as zip` and download files as `osfstorage-archive.zip`
 - Extract `osfstorage-archive.zip`.
 - In the extracted directory, run `make`. Make sure that `build/Release/ip-solver` is created.
