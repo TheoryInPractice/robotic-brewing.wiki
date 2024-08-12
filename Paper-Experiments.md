@@ -60,6 +60,7 @@ The output of Filter Pois is a new vertex list given the pois given.
   - `{graph_path}`: Input graph file prefix.
   - `{solver}`: Solver algorithm to use; ilp2 or naivedp.
   - `{k}`: Value of k: number of colors to collect
+  - `{seed}`: Random seed.
   - `{threads}`: Number of threads.
 
 ### Running solver
