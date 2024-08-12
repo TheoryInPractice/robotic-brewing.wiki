@@ -14,7 +14,9 @@
   - [CMake](https://cmake.org/) Version 3.24 or later
   - [CLI11](https://github.com/CLIUtils/CLI11) (included in this repository)
   - [Gurobi Optimizer](https://www.gurobi.com/):
+
 - In the extracted directory, run `make`. 
+
 - Make sure that the following executables are created:
   - `build/Release/ip-solver`
   - `build/Release/reduce-poi`
@@ -25,8 +27,8 @@
 
 - Create n1000, n2000 with seed 1 graph instances using IRIS `build_graph`.
 - Reduce the graph POIs to 4200 following the commands:
-  - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1`
-  - Filter POI: `./build/Release/filter-poi vertex_path reduced_poi_path`
+  - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < reduced_pois`
+  - Filter POI: `./build/Release/filter-poi vertex_path reduced_poi_path < filtered_vertex`
 
   or 
 
@@ -48,7 +50,7 @@ The output of Reduce Pois is a list of k * n_splits POIs.
 
 ### Filtering Colors
 
-- `./build/Release/filter-poi {vertex_path} {poi_path} > {filtered_pois}
+- `./build/Release/filter-poi {vertex_path} {poi_path} > {filtered_pois}`
   - `{vertex_path}`: Input vertex file path.
   - `{poi_path}`: Input vertex poi list path.
 
@@ -56,7 +58,7 @@ The output of Filter Pois is a new vertex list given the pois given.
 
 ### Running IPA
 
-- `./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}
+- `./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}`
   - `{graph_path}`: Input graph file prefix.
   - `{solver}`: Solver algorithm to use; ilp2 or naivedp.
   - `{k}`: Value of k: number of colors to collect
