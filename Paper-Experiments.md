@@ -29,6 +29,12 @@
 ### 3. Creating Graphs
 
 - Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the _graph_path_ prefix with the suffixes __edge_, __vertex_, __conf_.
+  - Update `include/global_common.h` to use CRISP and compile IRIS.
+  - Run `./app/build_graph 1 1000 {path_to_crisp1000}` to create the CRISP1000 instance.
+  - Run `./app/build_graph 1 2000 {path_to_crisp2000}` to create the CRISP2000 instance.
+  - Update `include/global_common.h` to use DRONE and compile IRIS.
+  - Run `./app/build_graph 1 1000 {path_to_drone1000}` to create the DRONE1000 instance.
+  - Run `./app/build_graph 1 2000 {path_to_drone2000}` to create the DRONE2000 instance.
 
 - Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < /path/to/reduced_pois_out`
