@@ -43,7 +43,7 @@ The solver (`ip-solver`) takes a graph instance as input. You may generate graph
 - Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi {graph_path} {poi_path} -k 4200 -a random --seed 1 > {path_to_reduced_pois_out}`
   - Filter POI: `./build/Release/filter-poi {vertex_path} {path_to_reduced_pois_out} > {path_to_filtered_vertex_out}`
-  - Finally, replace the original `graph_path_vertex` with the `filtered_vertex_out`.
+  - Finally, replace the original `{graph_path}_vertex` with `path_to_filtered_vertex_out`.
 
   - Example to generate an n1000 drone graph with 4200 POIs:
     - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 > data/poi/drone_poi_k4200.txt`, which will generate a new pois list file `drone_poi_k4200.txt`.
