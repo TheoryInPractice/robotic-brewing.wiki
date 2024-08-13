@@ -28,6 +28,10 @@
 
 ### 3. Creating Graphs
 
+The solver (`ip-solver`) takes a graph instance as input. You may generate graph instances with IRIS or download the files from OSF.
+
+#### 3.1 Generating graphs with IRIS
+
 - Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the _graph_path_ prefix with the suffixes __edge_, __vertex_, __conf_.
   - Update `include/global_common.h` to use CRISP and compile IRIS.
   - In `IRIS/build`, run `./app/build_graph 1 1000 {path_to_crisp1000}` to create the CRISP1000 instance.
@@ -38,6 +42,7 @@
 
 - Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi {graph_path} {poi_path} -k 4200 -a random --seed 1 > {path_to_reduced_pois_out}`
+    - poi_path: `data/crisp_poi.txt` (CRISP) or `data/drone_poi.txt`
   - Filter POI: `./build/Release/filter-poi {vertex_path} {path_to_reduced_pois_out} > {path_to_filtered_vertex_out}`
   - Finally, replace the original `graph_path_vertex` with the `filtered_vertex_out`.
 
@@ -46,9 +51,10 @@
     - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt > data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced pois.
     - Finally, replace the old `drone_n1000_g1_vertex` content with the new list.
 
-  Or 
+#### 3.2 Download instances from OSF
 
-- Download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
+- Alternately, download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
+  - The files are in the `data/wafr24` directory.
 
 ### 4. Reducing Colors
 
