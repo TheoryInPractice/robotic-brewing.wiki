@@ -1,8 +1,10 @@
 ## How to reproduce paper experiment (algebraic)
 
+### 1. Links
+
 - Graph Instances ([OSF](https://osf.io/4c92e/))
 
-### Building executable
+### 2. Building executable
 
 - Install dependencies described in `README.md`:
   - C++ compiler supporting the C++14 standard and [OpenMP](https://www.openmp.org/) ([GCC](https://gcc.gnu.org/) recommended)
@@ -18,7 +20,7 @@
 - Extract `osfstorage-archive.zip`.
 - In the extracted directory, run `make`. Make sure that `build/Release/ip-solver` is created.
 
-### Running solver
+### 3. Running solver
 
 - Generated graph instances are stored in the `data/alenex25` directory.
   - Each instance consists of three files: `{graph_prefix}_vertex`, `{graph_prefix}_edge`, and `{graph_prefix}_conf`.
