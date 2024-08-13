@@ -25,10 +25,12 @@
 
 ### Creating Graphs
 
-- Create n1000, n2000 with seed 1 graph instances using IRIS `build_graph`.
-- Reduce the graph POIs to 4200 following the commands:
+- Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the graph_path prefix with the suffixes _edge, _vertex, _conf.
+
+- Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < reduced_pois`
   - Filter POI: `./build/Release/filter-poi vertex_path reduced_poi_path < filtered_vertex`
+  - Finally, replace the original graph_path_vertex with the fitered_vertex list.
 
   or 
 
@@ -37,33 +39,34 @@
 ### Reducing Colors
 
 - `./build/Release/reduce-poi {graph_path} {poi_path} -k {k} -a {a} --seed {seed} --splits {n_splits} --part-alg {partition_algorithm} --part-timing {partition_timing} > {reduced_pois}`
-  - `{graph_path}`: Input graph file prefix.
-  - `{poi_path}`: Input POI position file path.
-  - `{k}`: Value of k: number of reduced POIs.
-  - `{a}`: Reduction Algorithm from Greedy, Random, KCenter, Cluster.
-  - `{seed}`: Random seed.
-  - `{n_splits}`: Number of splits to sort the POIs.
-  - `{partition_algorithm}`: Partitioning algoirithm; ordered or geometric.
-  - `{partition_timing}`: Partitioning timing; before or after.
+
+  - `graph_path`: Input graph file prefix.
+  - `poi_path`: Input POI position file path.
+  - `k`: Value of k: number of reduced POIs.
+  - `a`: Reduction Algorithm from Greedy, Random, KCenter, Cluster.
+  - `seed`: Random seed.
+  - `n_splits`: Number of splits to sort the POIs.
+  - `partition_algorithm`: Partitioning algoirithm; ordered or geometric.
+  - `partition_timing`: Partitioning timing; before or after.
 
 The output of Reduce Pois is a list of k * n_splits POIs.
 
 ### Filtering Colors
 
 - `./build/Release/filter-poi {vertex_path} {poi_path} > {filtered_pois}`
-  - `{vertex_path}`: Input vertex file path.
-  - `{poi_path}`: Input vertex poi list path.
+  - `vertex_path`: Input vertex file path.
+  - `poi_path`: Input vertex poi list path.
 
 The output of Filter Pois is a new vertex list given the pois given.
 
 ### Running IPA
 
 - `./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}`
-  - `{graph_path}`: Input graph file prefix.
-  - `{solver}`: Solver algorithm to use; ilp2 or naivedp.
-  - `{k}`: Value of k: number of colors to collect
-  - `{seed}`: Random seed.
-  - `{threads}`: Number of threads.
+  - `graph_path`: Input graph file prefix.
+  - `solver`: Solver algorithm to use; ilp2 or naivedp.
+  - `k`: Value of k: number of colors to collect
+  - `seed`: Random seed.
+  - `threads`: Number of threads.
 
 ### Running solver
 
