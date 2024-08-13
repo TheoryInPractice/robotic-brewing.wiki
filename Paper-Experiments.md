@@ -59,7 +59,7 @@
   - `partition_algorithm`: Partitioning algoirithm; ordered or geometric.
   - `partition_timing`: Partitioning timing; before or after.
 
-The output of Reduce Pois is a list of k * n_splits POIs.  
+The output of reduce-poi is a list of k * n_splits POIs.  
 If n_splits > 1, all pois will be contained in the output list, which should then be broken into individual files with k pois each for every partition.
 
  - Example: `./build/Release/reduce-poi data/wafr24/crisp_n1000_g1 data/poi/crisp_poi.txt -k 10 -a greedy --seed 12345 --splits 3 --part-alg before --part-timing after > data/poi/reduced_crisp_poi.txt`
@@ -73,7 +73,7 @@ If n_splits > 1, all pois will be contained in the output list, which should the
   - `vertex_path`: Input vertex file path.
   - `poi_path`: Input vertex poi list path.
 
-The output of Filter Pois is a new vertex list given the pois given.
+The output of filter-poi is a new vertex list given the pois given.
 
  - Example: `./build/Release/filter-poi data/wafr24/crisp_n1000_g1_vertex data/poi/reduced_crisp_poi.txt > data/poi/crisp_n1000_g1_filtered_vertex `
    - This will finish and produce `crisp_n1000_g1_filtered_vertex` as the new filtered vertex file, that should replace the original crisp_n1000_g1_vertex.
@@ -81,7 +81,7 @@ The output of Filter Pois is a new vertex list given the pois given.
 ### 6. Running IPA
 
 ```
-./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads} --dp-transitive-closure --dp-epsilon {dp_epsilon} --dp-rho {dp-rho} --dp-scaling {dp-scaling}
+./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads} --dp-transitive-closure
 ```
   - `graph_path`: Input graph file prefix.
   - `solver`: Solver algorithm to use; ilp2 or naivedp.
@@ -89,6 +89,21 @@ The output of Filter Pois is a new vertex list given the pois given.
   - `seed`: Random seed.
   - `threads`: Number of threads.
   - `dp-transitive-closure`: Set to remove colorless vertices in DPSolver.
-  - `dp-epsilon`: Epsilon for DPSolver.
-  - `dp-rho`: Rho for DPSolver.
-  - `dp-scaling`: Scaling for DPSolver.
+
+Running ip-solver will output solutions with elapsed time, colors collected, solution weight, solution size, and solution walk.
+
+### 6. Running Merge Walk
+
+```
+./build/Release/merge-walks {graph_path} {walk_path} -a {algorithm} --seed {seed} -j {threads}
+```
+  - `graph_path`: Input graph file prefix.
+  - `walk_path`: Input walk file path.
+  - `algorithm`: Algorithm to use; one of concat, heuristic or exact.
+  - `seed`: Random seed.
+  - `threads`: Number of threads.
+
+Running merge-walk will output a single line walk given the algorithm choice.
+
+- Example: Extract the walks from executing the ip-solver for three distinct splits. Combine these three walks to form the input walk and save this to a file. Next, execute `./build/Release/merge-walks data/wafr24/crisp_n1000_g1 data/wafr24/crisp_n1000_g1_split3_walks.txt -a exact --seed 12345 -j 2`. 
+    - This process will complete and output a single merged walk.
