@@ -46,9 +46,9 @@ The solver (`ip-solver`) takes a graph instance as input. You may generate graph
   - Finally, replace the original `{graph_path}_vertex` with `path_to_filtered_vertex_out`.
 
   - Example to generate an n1000 drone graph with 4200 POIs:
-    - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 > data/poi/drone_poi_k4200.txt`, which will generate a new pois list file `drone_poi_k4200.txt`.
-    - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt > data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced pois.
-    - Finally, replace the old `drone_n1000_g1_vertex` content with the new list.
+    - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 > data/poi/drone_poi_k4200.txt`, which will generate a new POI list file `drone_poi_k4200.txt`.
+    - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt > data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced POIs.
+    - Finally, replace the old `drone_n1000_g1_vertex` content with `drone_n1000_g1_k4200_vertex`.
 
 #### 3.2 Download instances from OSF
 
