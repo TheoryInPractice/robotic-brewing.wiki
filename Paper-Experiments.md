@@ -1,12 +1,12 @@
 ## How to reproduce paper experiments
 
-### Links
+### 1. Links
 
 - Paper Arxiv: TBD
 - Graph Instances ([OSF](https://osf.io/4c92e/))
 - IRIS repository + experiments instructions: [IRIS](https://github.com/UNC-Robotics/IRIS)
 
-### Building executable
+### 2. Building executable
 
 - Install dependencies described in `README.md`:
   - C++ compiler supporting the C++14 standard and [OpenMP](https://www.openmp.org/) ([GCC](https://gcc.gnu.org/) recommended)
