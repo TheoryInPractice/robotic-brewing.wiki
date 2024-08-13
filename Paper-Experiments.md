@@ -6,7 +6,7 @@
 - Graph Instances ([OSF](https://osf.io/4c92e/)): Available in the `data/wafr24` directory.
 - IRIS repository + experiments instructions: [IRIS](https://github.com/UNC-Robotics/IRIS)
 
-### 2. Building executable
+### 2. Building executables
 
 - Install dependencies described in `README.md`:
   - C++ compiler supporting the C++14 standard and [OpenMP](https://www.openmp.org/) ([GCC](https://gcc.gnu.org/) recommended)
