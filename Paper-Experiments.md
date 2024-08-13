@@ -103,7 +103,7 @@ Running ip-solver will output solutions with elapsed time, colors collected, sol
   - `seed`: Random seed.
   - `threads`: Number of threads.
 
-Running merge-walk will output a single line walk given the algorithm choice.
+Running merge-walks will output a single line walk given the algorithm choice.
 
 - Example: Extract the walks from executing the ip-solver for three distinct splits. Combine these three walks to form the input walk and save this to a file. Next, execute `./build/Release/merge-walks data/wafr24/crisp_n1000_g1 data/wafr24/crisp_n1000_g1_split3_walks.txt -a exact --seed 12345 -j 2`. 
     - This process will complete and output a single merged walk.
