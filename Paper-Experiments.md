@@ -30,21 +30,21 @@
 
 - Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the _graph_path_ prefix with the suffixes __edge_, __vertex_, __conf_.
   - Update `include/global_common.h` to use CRISP and compile IRIS.
-  - Run `./app/build_graph 1 1000 {path_to_crisp1000}` to create the CRISP1000 instance.
-  - Run `./app/build_graph 1 2000 {path_to_crisp2000}` to create the CRISP2000 instance.
+  - In `IRIS/build`, run `./app/build_graph 1 1000 {path_to_crisp1000}` to create the CRISP1000 instance.
+  - In `IRIS/build`, run `./app/build_graph 1 2000 {path_to_crisp2000}` to create the CRISP2000 instance.
   - Update `include/global_common.h` to use DRONE and compile IRIS.
-  - Run `./app/build_graph 1 1000 {path_to_drone1000}` to create the DRONE1000 instance.
-  - Run `./app/build_graph 1 2000 {path_to_drone2000}` to create the DRONE2000 instance.
+  - In `IRIS/build`, Run `./app/build_graph 1 1000 {path_to_drone1000}` to create the DRONE1000 instance.
+  - In `IRIS/build`, Run `./app/build_graph 1 2000 {path_to_drone2000}` to create the DRONE2000 instance.
 
 - Reduce the graph POIs to 4200, following the commands:
-  - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < /path/to/reduced_pois_out`
-  - Filter POI: `./build/Release/filter-poi vertex_path /path/to/reduced_pois_out < /path/to/filtered_vertex_out`
-  - Finally, replace the original graph_path_vertex with the filtered_vertex_out list.
+  - Reduce POI: `./build/Release/reduce-poi {graph_path} {poi_path} -k 4200 -a random --seed 1 > {path_to_reduced_pois_out}`
+  - Filter POI: `./build/Release/filter-poi {vertex_path} {path_to_reduced_pois_out} > {path_to_filtered_vertex_out}`
+  - Finally, replace the original `graph_path_vertex` with the `filtered_vertex_out`.
 
   - Example to generate an n1000 drone graph with 4200 POIs:
-    - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 < data/poi/drone_poi_k4200.txt`, which will generate a new pois list file drone_poi_k4200.txt.
-    - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt < data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced pois.
-    - Finally, replace the old drone_n1000_g1_vertex content with the new list.
+    - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 > data/poi/drone_poi_k4200.txt`, which will generate a new pois list file `drone_poi_k4200.txt`.
+    - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt > data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced pois.
+    - Finally, replace the old `drone_n1000_g1_vertex` content with the new list.
 
   Or 
 
