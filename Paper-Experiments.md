@@ -25,16 +25,21 @@
 
 ### 3. Creating Graphs
 
-- Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the graph_path prefix with the suffixes _edge, _vertex, _conf.
+- Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the _graph_path_ prefix with the suffixes __edge_, __vertex_, __conf_.
 
 - Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < /path/to/reduced_pois_out`
   - Filter POI: `./build/Release/filter-poi vertex_path /path/to/reduced_pois_out < /path/to/filtered_vertex_out`
   - Finally, replace the original graph_path_vertex with the filtered_vertex_out list.
 
-  or 
+  - Example to generate an n1000 drone graph with 4200 POIs:
+    - First run `./build/Release/reduce-poi data/IRIS/drone_n1000_g1 data/poi/drone_poi.txt -k 4200 -a random --seed 1 < data/poi/drone_poi_k4200.txt`, which will generate a new pois list file drone_poi_k4200.txt.
+    - Then, run `./build/Release/filter-poi data/IRIS/drone_n1000_g1_vertex data/poi/drone_poi_k4200.txt < data/IRIS/drone_n1000_g1_k4200_vertex`, which will generate a new vertex file for the reduced pois.
+    - Finally, replace the old drone_n1000_g1_vertex content with the new list.
 
-  - Download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
+  Or 
+
+- Download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
 
 ### 4. Reducing Colors
 
