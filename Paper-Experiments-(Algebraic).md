@@ -10,6 +10,9 @@
   - [CMake](https://cmake.org/) Version 3.24 or later
   - [CLI11](https://github.com/CLIUtils/CLI11) (included in this repository)
   - [Gurobi Optimizer](https://www.gurobi.com/):
+    - Version 11.0.1 on Mac/Linux
+      - You may need to recompile `libgurobi_c++.a`. See [this post](https://support.gurobi.com/hc/en-us/articles/360039093112-How-do-I-resolve-undefined-reference-errors-while-linking-Gurobi-in-C).
+    - Version 9.0.3 on Linux
 - In the `Files` section on [OSF](https://osf.io/4c92e/), click on `alenex-25` -> `OSF Storage (United States)`.
 - Click on `Download as zip` and download files as `osfstorage-archive.zip`
 - Extract `osfstorage-archive.zip`.
