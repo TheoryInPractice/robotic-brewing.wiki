@@ -23,7 +23,7 @@
   - `build/Release/filter-poi`
   - `build/Release/merge-walks`
 
-### Creating Graphs
+### 3. Creating Graphs
 
 - Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the graph_path prefix with the suffixes _edge, _vertex, _conf.
 
@@ -36,7 +36,7 @@
 
   - Download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
 
-### Reducing Colors
+### 4. Reducing Colors
 
 ```
 ./build/Release/reduce-poi {graph_path} {poi_path} -k {k} -a {a} --seed {seed} --splits {n_splits} --part-alg {partition_algorithm} --part-timing {partition_timing} > {reduced_pois}
@@ -54,7 +54,7 @@
 The output of Reduce Pois is a list of k * n_splits POIs.
 If n_splits > 1, the output should be divided into individual files to store each partition poi list.
 
-### Filtering Colors
+### 5. Filtering Colors
 
 ```
 ./build/Release/filter-poi {vertex_path} {poi_path} > {filtered_pois}
@@ -64,13 +64,17 @@ If n_splits > 1, the output should be divided into individual files to store eac
 
 The output of Filter Pois is a new vertex list given the pois given.
 
-### Running IPA
+### 6. Running IPA
 
 ```
-./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}
+./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads} --dp-transitive-closure --dp-epsilon {dp_epsilon} --dp-rho {dp-rho} --dp-scaling {dp-scaling}
 ```
   - `graph_path`: Input graph file prefix.
   - `solver`: Solver algorithm to use; ilp2 or naivedp.
   - `k`: Value of k: number of colors to collect
   - `seed`: Random seed.
   - `threads`: Number of threads.
+  - `dp-transitive-closure`: Set to remove colorless vertices in DPSolver.
+  - `dp-epsilon`: Epsilon for DPSolver.
+  - `dp-rho`: Rho for DPSolver.
+  - `dp-scaling`: Scaling for DPSolver.
