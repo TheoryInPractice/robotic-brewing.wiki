@@ -66,7 +66,9 @@ The output of Filter Pois is a new vertex list given the pois given.
 
 ### Running IPA
 
-- `./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}`
+```
+./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads}
+```
   - `graph_path`: Input graph file prefix.
   - `solver`: Solver algorithm to use; ilp2 or naivedp.
   - `k`: Value of k: number of colors to collect
