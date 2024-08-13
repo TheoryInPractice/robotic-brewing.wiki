@@ -28,7 +28,7 @@
 
 ### 3. Creating Graphs
 
-The solver (`ip-solver`) takes a graph instance as input. You may generate graph instances with IRIS or download the files from OSF.
+The solver (`ip-solver`) takes a graph instance as input. You may generate graph instances with IRIS or download the files from OSF. To replicate the original IRIS experiments, we randomly choose 4200 POIs from generated graphs. Each instance consists of 3 files: `{graph_path}_conf`, `{graph_path}_vertex`, and `{graph_path}_edge`. We call `{graph_path}_vertex` the *vertex path*. Each dataset has corresponding POI information (particularly, for CRISP and DRONE the information includes 3D locations for each POI). We included POI information in this repository. We say `{poi_path}` for CRISP is `data/crisp_poi.txt`, and that for DRONE is `data/drone_poi.txt`.
 
 #### 3.1 Generating graphs with IRIS
 
@@ -42,7 +42,6 @@ The solver (`ip-solver`) takes a graph instance as input. You may generate graph
 
 - Reduce the graph POIs to 4200, following the commands:
   - Reduce POI: `./build/Release/reduce-poi {graph_path} {poi_path} -k 4200 -a random --seed 1 > {path_to_reduced_pois_out}`
-    - poi_path: `data/crisp_poi.txt` (CRISP) or `data/drone_poi.txt`
   - Filter POI: `./build/Release/filter-poi {vertex_path} {path_to_reduced_pois_out} > {path_to_filtered_vertex_out}`
   - Finally, replace the original `graph_path_vertex` with the `filtered_vertex_out`.
 
