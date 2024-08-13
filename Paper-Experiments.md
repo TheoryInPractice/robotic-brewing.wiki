@@ -53,7 +53,7 @@ The solver (`ip-solver`) takes a graph instance as input. You may generate graph
 #### 3.2 Download instances from OSF
 
 - Alternately, download the graph files from [OSF](https://osf.io/4c92e/files/osfstorage?view_only=e3d38d9356c04d60b32c2f45ccc19853).
-  - The files are in the `data/wafr24` directory.
+  - The files are in the `data/wafr24` directory: e.g. `crisp_n1000_g1_conf`, `crisp_n1000_g1_vertex`, `crisp_n1000_g1_edge`.
 
 ### 4. Reducing Colors
 
