@@ -54,8 +54,8 @@
 The output of Reduce Pois is a list of k * n_splits POIs.  
 If n_splits > 1, all pois will be contained in the output list, which should then be broken into individual files with k pois each for every partition.
 
- - Example: `./build/Release/reduce-poi path/to/graph path/to/original_pois -k 10 -a greedy --seed 12345 --splits 3 --part-alg before --part-timing after > path/to/reduced_pois_out`
-   - This will finish and produce the `path/to/reduced_pois_out` with a list of 30 pois. Because n_splits was set to 3, reduced_pois_out should be parsed and divided into 3 files with each containing the 1-10, 11-20, 21-30 pois respectively.
+ - Example: `./build/Release/reduce-poi data/wafr24/crisp_n1000_g1 data/poi/crisp_poi.txt -k 10 -a greedy --seed 12345 --splits 3 --part-alg before --part-timing after > data/poi/reduced_crisp_poi.txt`
+   - This will finish and produce the `reduced_crisp_poi.txt` with a list of 30 pois. Because n_splits was set to 3, reduced_crisp_poi.txt should be parsed and divided into 3 files with each containing the 1-10, 11-20, 21-30 pois respectively.
 
 ### 5. Filtering Colors
 
@@ -67,8 +67,8 @@ If n_splits > 1, all pois will be contained in the output list, which should the
 
 The output of Filter Pois is a new vertex list given the pois given.
 
- - Example: `./build/Release/filter-poi path/to/graph_vertex path/to/pois > path/to/filtered_vertex_out`
-   - This will finish and produce `path/to/filtered_vertex_out` as the new filtered vertex file, that should replace the original graph_vertex in the graph_path.
+ - Example: `./build/Release/filter-poi data/wafr24/crisp_n1000_g1_vertex data/poi/reduced_crisp_poi.txt > data/poi/crisp_n1000_g1_filtered_vertex `
+   - This will finish and produce `crisp_n1000_g1_filtered_vertex` as the new filtered vertex file, that should replace the original crisp_n1000_g1_vertex.
 
 ### 6. Running IPA
 
