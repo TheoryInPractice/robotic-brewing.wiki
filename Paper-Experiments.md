@@ -92,7 +92,7 @@ The output of filter-poi is a new vertex list given the pois given.
 
 Running ip-solver will output solutions with elapsed time, colors collected, solution weight, solution size, and solution walk.
 
-### 6. Running Merge Walk
+### 7. Running Merge Walk
 
 ```
 ./build/Release/merge-walks {graph_path} {walk_path} -a {algorithm} --seed {seed} -j {threads}
