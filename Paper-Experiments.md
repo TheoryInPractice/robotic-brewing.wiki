@@ -28,9 +28,9 @@
 - Create n1000, n2000 graph instances using IRIS `build_graph`. 3 files will be generated with the graph_path prefix with the suffixes _edge, _vertex, _conf.
 
 - Reduce the graph POIs to 4200, following the commands:
-  - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < reduced_pois`
-  - Filter POI: `./build/Release/filter-poi vertex_path reduced_poi_path < filtered_vertex`
-  - Finally, replace the original graph_path_vertex with the fitered_vertex list.
+  - Reduce POI: `./build/Release/reduce-poi graph_path poi_path -k 4200 -a random --seed 1 < /path/to/reduced_pois_out`
+  - Filter POI: `./build/Release/filter-poi vertex_path /path/to/reduced_pois_out < /path/to/filtered_vertex_out`
+  - Finally, replace the original graph_path_vertex with the filtered_vertex_out list.
 
   or 
 
@@ -39,7 +39,7 @@
 ### 4. Reducing Colors
 
 ```
-./build/Release/reduce-poi {graph_path} {poi_path} -k {k} -a {a} --seed {seed} --splits {n_splits} --part-alg {partition_algorithm} --part-timing {partition_timing} > {reduced_pois}
+./build/Release/reduce-poi {graph_path} {poi_path} -k {k} -a {a} --seed {seed} --splits {n_splits} --part-alg {partition_algorithm} --part-timing {partition_timing} > {path/to/reduced_pois_out}
 ```
 
   - `graph_path`: Input graph file prefix.
@@ -51,18 +51,24 @@
   - `partition_algorithm`: Partitioning algoirithm; ordered or geometric.
   - `partition_timing`: Partitioning timing; before or after.
 
-The output of Reduce Pois is a list of k * n_splits POIs.
-If n_splits > 1, the output should be divided into individual files to store each partition poi list.
+The output of Reduce Pois is a list of k * n_splits POIs.  
+If n_splits > 1, all pois will be contained in the output list, which should then be broken into individual files with k pois each for every partition.
+
+ - Example: `./build/Release/reduce-poi path/to/graph path/to/original_pois -k 10 -a greedy --seed 12345 --splits 3 --part-alg before --part-timing after > path/to/reduced_pois_out`
+   - This will finish and produce the `path/to/reduced_pois_out` with a list of 30 pois. Because n_splits was set to 3, reduced_pois_out should be parsed and divided into 3 files with each containing the 1-10, 11-20, 21-30 pois respectively.
 
 ### 5. Filtering Colors
 
 ```
-./build/Release/filter-poi {vertex_path} {poi_path} > {filtered_pois}
+./build/Release/filter-poi {vertex_path} {poi_path} > {path/to/filtered_vertex_out}
 ```
   - `vertex_path`: Input vertex file path.
   - `poi_path`: Input vertex poi list path.
 
 The output of Filter Pois is a new vertex list given the pois given.
+
+ - Example: `./build/Release/filter-poi path/to/graph_vertex path/to/pois > path/to/filtered_vertex_out`
+   - This will finish and produce `path/to/filtered_vertex_out` as the new filtered vertex file, that should replace the original graph_vertex in the graph_path.
 
 ### 6. Running IPA
 
