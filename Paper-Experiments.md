@@ -92,10 +92,10 @@ The output of filter-poi is a new vertex list given the pois given.
 ### 6. Running IPA
 
 ```
-./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads} --dp-transitive-closure
+./build/Release/ip-solver {graph_path} -a {solver} -k {k} --seed {seed} -j {threads} -l debug --dp-transitive-closure
 ```
   - `graph_path`: Input graph file prefix.
-  - `solver`: Solver algorithm to use; ilp2 or naivedp.
+  - `solver`: Solver algorithm to use; `ilp2` (ILP) or `naivedp` (DP).
   - `k`: Value of k: number of colors to collect
   - `seed`: Random seed.
   - `threads`: Number of threads.
