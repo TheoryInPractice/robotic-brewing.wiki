@@ -3,7 +3,7 @@
 ### 1. Links
 
 - Paper Arxiv: TBD
-- Graph Instances ([OSF](https://osf.io/4c92e/)): Available in the `data/wafr24` directory.
+- Graph Instances ([OSF](https://osf.io/4c92e/?view_only=e3d38d9356c04d60b32c2f45ccc19853)): Available in the `data/wafr24` directory.
 - IRIS repository + experiments instructions: [IRIS](https://github.com/UNC-Robotics/IRIS)
 
 ### 2. Building executables
