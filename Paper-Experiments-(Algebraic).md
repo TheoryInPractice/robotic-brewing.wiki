@@ -3,7 +3,7 @@
 ### 1. Links
 
 - Paper link (TBD)
-- Graph Instances ([OSF](https://osf.io/4c92e/)): in the `data/alenex25` directory
+- Graph Instances ([OSF](https://osf.io/4c92e/?view_only=e3d38d9356c04d60b32c2f45ccc19853)): in the `data/alenex25` directory
 
 ### 2. Building executable
 
