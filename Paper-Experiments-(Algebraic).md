@@ -17,8 +17,8 @@
       - You may need to recompile `libgurobi_c++.a`. See [this post](https://support.gurobi.com/hc/en-us/articles/360039093112-How-do-I-resolve-undefined-reference-errors-while-linking-Gurobi-in-C).
     - Version 9.0.3 on Linux
 - In the `Files` section on [OSF](https://osf.io/4c92e/), click on `acda-25` -> `OSF Storage (United States)`.
-- Click on `Download as zip` and download files as `osfstorage-archive.zip`
-- Extract `osfstorage-archive.zip`.
+- Click on `Download as zip` and download files as `osfstorage-archive.zip` (~3.7 MB)
+- Extract `osfstorage-archive.zip`. (~11.7 MB)
 - In the extracted directory, run `make`. Make sure that `build/Release/ip-solver` is created.
 
 ### 3. Running solver
