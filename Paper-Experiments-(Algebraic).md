@@ -3,7 +3,7 @@
 ### 1. Links
 
 - Paper link: ([ArXiv](http://arxiv.org/abs/2409.08219))
-- Graph instances ([OSF](https://osf.io/4c92e/?view_only=e3d38d9356c04d60b32c2f45ccc19853)): in the `data/alenex25` directory
+- Graph instances ([OSF](https://osf.io/w4gs3/?view_only=7465595847874192a17d960aa693bc72)): in the `data/alenex25` directory
 
 ### 2. Building executable
 
