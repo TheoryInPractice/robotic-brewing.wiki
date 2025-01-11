@@ -38,5 +38,6 @@
   - `{search_strategy}`: search strategy (`basic`, `probabilistic`, `sequential`, `multioutput`)
   - `{recovery_strategy}`: recovery strategy (`mc` (Monte Carlo), `lv` (Las Vegas), `tp` (Two Phase), `none`)
   - `{graph_prefix}`: path to the input graph instance (e.g. `data/crisp/crisp_n100_g1_rgreedy_K10`)
+- Run `build/Release/ip-solver --help` for more command-line options.
 - Example: `build/Release/ip-solver -a algebraic -l debug -s 0 -j 8 --seed 1 --scale 50 --algebraic-compact semicompact --algebraic-search multioutput --algebraic-recovery tp data/crisp/crisp_n100_g1_rgreedy_K10`
-  - This will finish within a few minutes and output a walk with weight `15.6540890000`.
+  - This will finish within a minute and output a walk with weight `18.4525260000`.
