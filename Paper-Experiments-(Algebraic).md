@@ -16,17 +16,17 @@
     - Version 11.0.1 on Mac/Linux
       - You may need to recompile `libgurobi_c++.a`. See [this post](https://support.gurobi.com/hc/en-us/articles/360039093112-How-do-I-resolve-undefined-reference-errors-while-linking-Gurobi-in-C).
     - Version 9.0.3 on Linux
-- In the `Files` section on [OSF](https://osf.io/4c92e/), click on `alenex-25` -> `OSF Storage (United States)`.
+- In the `Files` section on [OSF](https://osf.io/4c92e/), click on `acda-25` -> `OSF Storage (United States)`.
 - Click on `Download as zip` and download files as `osfstorage-archive.zip`
 - Extract `osfstorage-archive.zip`.
 - In the extracted directory, run `make`. Make sure that `build/Release/ip-solver` is created.
 
 ### 3. Running solver
 
-- Generated graph instances are stored in the `data/alenex25` directory.
+- Generated graph instances are stored in the `data/crisp` and `data/drone` directories.
   - Each instance consists of three files: `{graph_prefix}_vertex`, `{graph_prefix}_edge`, and `{graph_prefix}_conf`.
   - These files were created by `build_graph` from  [IRIS](https://github.com/UNC-Robotics/IRIS), and `reduce-poi`, `filter-poi` from [Robotic Brewing](https://github.com/TheoryInPractice/robotic-brewing).
-    - Stage 1: `graph_build 1 {50 or 100} {stage1_data_prefix}`
+    - Stage 1: `graph_build {rrg_seed} {n} {stage1_data_prefix}`
     - Stage 2: `reduce-poi {stage1_data_prefix} data/poi/{crisp or drone}_poi.txt -k {10 or 12} -a greedy --seed 1 > {stage2_data_vertex}`
     - Stage 3: `filger-poi {stage1_data_vertex} {stage2_data_vertex} > {stage3_data_vertex}`
     - `{graph_prefix}_edge` and `{graph_prefix}_conf` are not affected by stages 2 and 3.
