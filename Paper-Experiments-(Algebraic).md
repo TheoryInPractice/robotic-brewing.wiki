@@ -1,9 +1,9 @@
-## How to reproduce paper experiment (algebraic)
+## How to reproduce paper experiments (algebraic)
 
 ### 1. Links
 
 - Paper link: ([ArXiv](http://arxiv.org/abs/2409.08219))
-- Graph instances ([OSF](https://osf.io/w4gs3/?view_only=7465595847874192a17d960aa693bc72)): in the `data/alenex25` directory
+- Graph instances ([OSF](https://osf.io/w4gs3/?view_only=7465595847874192a17d960aa693bc72)): in the `data/acda25` directory
 
 ### 2. Building executable
 
